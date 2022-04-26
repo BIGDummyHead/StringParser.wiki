@@ -6,7 +6,7 @@ Let's go over the more simple first.
 
 All command modules will implement this interface, it is impossible to Register a command without this ``ValueTask OnCommandExecute(MethodInfo, object, object[], object?)``. 
 
-#### Parameters:
+#### * Method Parameters Explained
 
 * MethodInfo method - The method being invoked
 * object instance - The instance of the type to which the ``method`` belongs to
@@ -20,11 +20,11 @@ This interface is only used by the [Handler](https://github.com/BIGDummyHead/Str
 
 We must implement these ``5`` methods from this interface.
 
-* void Log(string, LogLevel)
-* void LogDebug(string)
-* void LogInfo(string)
-* void LogWarning(string)
-* void LogError(string)
+* ``void Log(string, LogLevel)``
+* ``void LogDebug(string)``
+* ``void LogInfo(string)``
+* ``void LogWarning(string)``
+* ``void LogError(string)``
 
 These are pretty self explanatory with their arguments, so no need to include the params.
 
@@ -61,7 +61,7 @@ class PersonConverter : IConverter<Person>
 
 The most complicated interface to implement as it pushes you to create your own ``StringConverter`` just like this one [here](https://github.com/BIGDummyHead/StringParser/blob/master/StringParser/StringConverter.cs)
 
-### Converters and Registration
+## * Converters and Registration
 
 Converters is one of the most important part for the ``IStringConverter`` because the user is doing work for **you**!
 
@@ -119,7 +119,7 @@ So, what should go inside the ``UseConverter`` method?
 
 Simply put, check if the Converter type is registered, find the converter, and use the ``ValueTask<T> Convert(object[], string, object[]`` method or the delegate from other ``RegisterConverter`` method.
 
-## Casting
+## * Casting
 
 Ok, everything so far should have been pretty simple to figure out. Adding converters to your cache, dictionary, or whatever it is definitely not the most extreme task 🧇 
 
@@ -138,7 +138,7 @@ bool CastString<T>(object[], string, object[], out ValueTask<T>, out string)
 
 So, your ``CastString`` method should look something like this:
 
-### Example
+### * Example
 
 ```csharp
 public bool CastString(object[] before, string from, object[] after, Type castType, out ValueTask<object> converted, out string error)
