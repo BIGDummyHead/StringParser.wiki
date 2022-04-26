@@ -1,5 +1,3 @@
-# Interface
-
 This covers some of the most important basics of this library!
 
 Let's go over the more simple first.
