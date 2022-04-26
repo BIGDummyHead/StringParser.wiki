@@ -34,7 +34,7 @@ This interface is used to convert objects that cannot be parsed by the ``IString
 
 Instead it provides the flexibility for **you** to build upon your own ``IStringHandler`` and create types that can be converted by string.
 
-### Example
+### * Example
 ```csharp
 
 class Person() { public string name; }
@@ -61,7 +61,7 @@ class PersonConverter : IConverter<Person>
 
 The most complicated interface to implement as it pushes you to create your own ``StringConverter`` just like this one [here](https://github.com/BIGDummyHead/StringParser/blob/master/StringParser/StringConverter.cs)
 
-## * Converters and Registration
+#### * Converters and Registration
 
 Converters is one of the most important part for the ``IStringConverter`` because the user is doing work for **you**!
 
