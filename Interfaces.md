@@ -119,7 +119,7 @@ So, what should go inside the ``UseConverter`` method?
 
 Simply put, check if the Converter type is registered, find the converter, and use the ``ValueTask<T> Convert(object[], string, object[]`` method or the delegate from other ``RegisterConverter`` method.
 
-## * Casting
+#### * Casting
 
 Ok, everything so far should have been pretty simple to figure out. Adding converters to your cache, dictionary, or whatever it is definitely not the most extreme task 🧇 
 
@@ -138,7 +138,7 @@ bool CastString<T>(object[], string, object[], out ValueTask<T>, out string)
 
 So, your ``CastString`` method should look something like this:
 
-### * Example
+#### * Example
 
 ```csharp
 public bool CastString(object[] before, string from, object[] after, Type castType, out ValueTask<object> converted, out string error)
