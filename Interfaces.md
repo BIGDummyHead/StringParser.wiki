@@ -4,7 +4,7 @@ This covers some of the most important basics of this library!
 
 Let's go over the more simple first.
 
-# ICommandModule 
+## ICommandModule 
 
 All command modules will implement this interface, it is impossible to Register a command without this ``ValueTask OnCommandExecute(MethodInfo, object, object[], object?)``. 
 
@@ -16,7 +16,7 @@ All command modules will implement this interface, it is impossible to Register 
 * object? returnInstance - The returned type instance of the ``method`` if any
 
 
-# ILog
+## ILog
 
 This interface is only used by the [Handler](https://github.com/BIGDummyHead/StringParser/blob/master/StringParser/Handler.cs) to log messages like debug, info, warnings, and errors.
 
@@ -30,7 +30,7 @@ We must implement these ``5`` methods from this interface.
 
 These are pretty self explanatory with their arguments, so no need to include the params.
 
-# IConverter<T>
+## IConverter<T>
 
 This interface is used to convert objects that cannot be parsed by the ``IStringHandler`` via the primal conversion methods.
 
