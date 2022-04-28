@@ -34,3 +34,91 @@ public class Module : ICommandModule
       Console.WriteLine(arg1);
    }
 }
+```
+
+# Command Parameter Attribute
+
+> Collected and invoked when commands are invoked
+
+```csharp
+
+public class ExampleAttribute : CommandParameterAttribute
+{
+    public override async Task<string[]> OnCollect(ParameterInfo applied, object[] preArgs, string[] args, object[] aftArgs, ParameterInfo[] methodParameters)
+    {
+        //in here we will return the string[] for our IStringHandler to parse
+
+        return args;
+    }
+
+}
+
+```
+
+## Built-in
+
+> OptionalAttribute and RemainingTextAttribute both inherit this below
+
+### Range Attribute
+
+The range attribute is used to determine how long your string argument will be from, **x** to **y**.
+
+Example:
+
+```csharp
+void Ex([Range(1,3)] string a)
+{
+   // 'a' can be 1-3 in length
+   // ex: "A" - "A B" - "A B C"
+   // no: "" - "A B C D"
+}
+```
+
+> OptionalAttribute : base(0, 1). Allows a range from no arguments passed to one
+
+> RemainingTextAttribute : base(0, int.MaxValue). Allows a range from no arguments/1 to the max length of a string
+
+
+### Required Params Attribute
+
+> Specifies that a argument **must** have 'x' amount of args passed in.
+
+```csharp
+
+void Ex([RequiredParams(2)] string a)
+{
+  // 'a' must have a arg len of 2
+  // ex: "A B"
+}
+```
+
+### Command Attribute
+
+> Special attribute that cannot be replicated.
+
+Registers a method for the handler, basically an indicator!
+
+```csharp
+
+[Command] //use the method's sig name
+//or
+[Command("name")] //use a custom name
+void Ex()
+{
+}
+```
+
+### Ignore Attribute
+
+> Special attribute that cannot be replicated.
+
+Stops that Handler from registering a method.
+
+```csharp
+
+[Command]
+[Ignore] //this command will not be registered.
+void Ex()
+{
+}
+```
