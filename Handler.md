@@ -3,7 +3,7 @@ inside of a [ICommandModule](https://github.com/BIGDummyHead/StringParser/wiki/I
 
 So, here is how we can do it!
 
-## Registration
+### Registration
 
 > Boiler plate code to allow for simple registration
 
@@ -66,7 +66,7 @@ handler.UnRegisterModule<Example>();
 
 ```
 
-## Invoking
+### Invoking
 
 Finally, once we've registered our [ICommandModule](https://github.com/BIGDummyHead/StringParser/wiki/Interfaces#icommandmodule)(s) we can simply invoke our commands!
 
