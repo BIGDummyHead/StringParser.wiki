@@ -4,7 +4,7 @@ Let's go over the more simple first.
 
 ## ICommandModule 
 
-All command modules will implement this interface, it is impossible to Register a command without this ``ValueTask OnCommandExecute(MethodInfo, object, object[], object?)``. 
+All command modules will implement this interface, it is impossible to Register a command without this ``ValueTask OnCommandExecute(MethodInfo, object, object[], object?)`` and the property ``Handler UserHandler``.
 
 #### * Method Parameters Explained
 
