@@ -35,5 +35,15 @@ A simple colorful class that implements the [ILog](https://github.com/BIGDummyHe
 >Output: {LEVEL} [ {DATETIME.TimeOfDay} ] : {msg}\r\n
 
 
+# Base Command Module
+
+Simply an abstract class that implements the ``ICommandModule`` and rids the need to implement said interface. Comes with the drawback of inheriting a class instead of pure implementation.
+
+```csharp
+
+public class Demo : BaseCommandModule {} //this class implements ICommandModule now!
+
+```
+
 
 
