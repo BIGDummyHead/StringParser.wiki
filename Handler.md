@@ -89,16 +89,16 @@ handler.Invoke(preArgs, "?ex3 10", aftArgs);
 
 ## Config
 
-When making a new Handler you can provide in a ``HandlerConfig`` that determines how your ``Invoke`` method reacts to certain things. For example the config has prefixes, separators, always trim, allow nulls, ignore case, and your logger!
+When making a new Handler you can provide in a ``Handler.Config`` that determines how your ``Invoke`` method reacts to certain things. For example the config has prefixes, separators, always trim, allow nulls, ignore case, and your logger!
 
 We can set the default configuration as so!
 
 ```csharp
-HandlerConfig.Default = config;
+Handler.Config.Default = config;
 
 //we can get it as so
 
-HandlerConfig conf = HandlerConfig.Default; //this creates a new instance of the default, does not just get an already created instance.
+Handler.Config conf = Handler.Config.Default; //this creates a new instance of the default, does not just get an already created instance.
 ```
 
 ## Collected Commands
